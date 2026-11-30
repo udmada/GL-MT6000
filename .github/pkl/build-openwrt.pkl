@@ -149,11 +149,19 @@ jobs {
       }
       // each build only adds a few new tarballs — restore the newest dl
       // cache, download the delta, save under this run's upstream sha
-      // (contents are hash-verified by make download, so stale is safe)
+      // (contents are hash-verified by make download, so stale is safe).
+      // go-mod-cache is excluded: the per-file 30-day prune below leaves
+      // module dirs half-deleted, and Go trusts an existing extracted dir, so
+      // a restored cache fails builds with "no required module provides
+      // package". `dl/*` (not `dl`) so the exclusion applies to a glob entry.
       (CacheV6) {
         name = "Cache source downloads"
         with {
-          path = "dl"
+          path =
+            """
+            dl/*
+            !dl/go-mod-cache
+            """
           key = "dl-${{ needs.check_commits.outputs.latest_commit_sha }}"
           `restore-keys` = "dl-"
         }

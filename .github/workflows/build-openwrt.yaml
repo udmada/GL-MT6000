@@ -82,7 +82,9 @@ jobs:
     - name: Cache source downloads
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
       with:
-        path: dl
+        path: |-
+          dl/*
+          !dl/go-mod-cache
         key: dl-${{ needs.check_commits.outputs.latest_commit_sha }}
         restore-keys: dl-
     - name: Restore tools and toolchain cache
