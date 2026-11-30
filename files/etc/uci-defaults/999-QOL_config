@@ -30,14 +30,15 @@ set firewall.@defaults[0].flow_offloading_hw='1'
 set wireless.radio0.htmode='HE20'
 set wireless.radio0.channel='6'
 set wireless.radio0.country='NZ'
-set wireless.default_radio0.ieee80211w='2'
+set wireless.radio0.legacy_rates='0'
+set wireless.default_radio0.ieee80211w='1'
 
 # Wireless radio1 specific settings
 set wireless.radio1.htmode='HE80'
 set wireless.radio1.channel='100'
 set wireless.radio1.country='NZ'
-set wireless.radio1.background_radar='1'
-set wireless.default_radio1.ieee80211w='2'
+set wireless.radio1.background_radar='0'
+set wireless.default_radio1.ieee80211w='1'
 
 # Firewall settings
 set firewall.@zone[1].input='DROP'
